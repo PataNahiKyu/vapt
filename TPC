@@ -1,0 +1,78 @@
+Here are the **Theory**, **Procedure**, and **Conclusion** sections for writing in your answer sheet for all 4 changed experiments:
+
+***
+
+## 1. Information Gathering (Google Dorking)
+
+### Theory
+Google Dorking is an advanced information gathering technique in cybersecurity that uses special search operators on Google to discover sensitive information that is publicly available but not easily accessible via regular search.[3][4]
+Cybersecurity professionals use Google Dorking to find exposed credentials, configuration files, login pages, or vulnerable devices that may be mistakenly indexed by search engines. It is a passive OSINT technique that does not interact directly with the target system, making it stealthy and legal for assessment purposes.[2][4]
+
+### Procedure
+- Open Google search.
+- Search for:
+    - `site:github.com "BEGIN OPENSSH PRIVATE KEY"`
+      - This identifies repositories where private keys were accidently made public. Note the results and point out exposed API/private keys.
+    - `intitle:"Webcam" inurl:WebCam.htm`
+      - This lists unsecured webcam feeds; access one (e.g., “Lees-McRae Webcam”) and show the live feed.
+- Document public links and exposed keys/webcams found by the queries.
+
+### Conclusion
+Through Google Dorking, we discovered sensitive information like private keys and open webcams by crafting specific search queries, showing how simple Google searches can reveal potential security risks that should not be public.[4][3]
+
+***
+
+## 2. Network Scanning (Nmap via Online Tool)
+
+### Theory
+Nmap (Network Mapper) is a widely used tool for network exploration and vulnerability assessment. It identifies open ports, exposed services, and sometimes the operating system running on a target host. Scanning with Nmap is crucial for mapping the attack surface and finding entry points for further testing in vulnerability assessments.[29]
+
+### Procedure
+- Open an online Nmap scanner (https://pentest-tools.com/network-vulnerability-scanning/port-scanner-online-nmap).
+- Enter the target hostname (e.g., google.com, youtube.com).
+- Confirm authorization and click “Start Scan.”
+- Review the open ports, detected services, and operating system results on the web interface.
+- If limited, restart the process in incognito mode to bypass scan limits.
+
+### Conclusion
+Using an online Nmap scanner, we successfully identified open ports and running services on a public website, demonstrating how network reconnaissance can be performed efficiently from any system without installing additional tools.[29]
+
+***
+
+## 3. Packet Capture (Wireshark)
+
+### Theory
+Wireshark is a powerful network protocol analyzer used to capture and inspect data packets transmitted over a network. It assists cybersecurity professionals in real-time traffic monitoring, detecting unauthorized access or data leakages, and analyzing various protocols such as TCP, UDP, HTTP, and DNS. Packet capture and analysis are vital for identifying suspicious network activity and understanding communication flow.[2]
+
+### Procedure
+- Download and install Wireshark from its official website.
+- Open Wireshark and select the active network interface (Ethernet or Wi-Fi).
+- Click the shark icon to start packet capture.
+- Observe live data packets flowing in the capture window.
+- Apply filters such as `ip.addr == X.X.X.X`, `tcp`, `udp`, `http`, or `dns` to view specific traffic.
+- Optionally, stop the capture and review packet details.
+
+### Conclusion
+Using Wireshark, we captured live network traffic and utilized protocol-specific filters to observe communication patterns and identify possible security exposures through packet inspection.[2]
+
+***
+
+## 4. SQL Injection (OWASP Juice Shop)
+
+### Theory
+SQL Injection is a critical web application vulnerability where malicious SQL code is inserted into input fields to manipulate backend database queries. Attackers exploit SQL Injection to bypass authentication, retrieve or modify database data, and escalate privileges. Demonstrating SQL Injection on dummy sites like OWASP Juice Shop helps understand the impact and prevention techniques for this attack vector.[4]
+
+### Procedure
+- Open https://demo.owasp-juice.shop/#/ in a browser.
+- Go to “Account” → “Login.”
+- In the email field, enter exactly: `' OR '1'='1' --`
+- Enter any password.
+- Submit the form; you are logged in as admin, bypassing normal authentication.
+- Explain how the payload `' OR '1'='1' --` causes the SQL query’s WHERE clause to always evaluate as true.
+
+### Conclusion
+By performing SQL Injection on the OWASP Juice Shop, we demonstrated that weak input validation allows login bypass, highlighting the real-world risks of vulnerable database interactions and the need for secure coding practices.[4]
+
+***
+
+Use these directly as Theory, Procedure, Conclusion sections for your lab answer booklet.
